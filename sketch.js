@@ -425,6 +425,23 @@ function updateParticles() {
   rectMode(CORNER);
 }
 
+// touch
+
+function mousePressed()
+{
+  for (let i = particles.length - 1; i >= 0; i--) 
+  {
+    let p = particles[i];
+
+    let touchDistance = dist(mouseX, mouseY, p.x, p.y);
+
+    if (touchDistance <= p.size)
+    {
+      particles.splice(i, 1);
+    }
+  }
+}
+
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
