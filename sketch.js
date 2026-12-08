@@ -264,7 +264,7 @@ function draw() {
   textSize(tSize);
 
   text(inputStatus(), width / 2, height * 0.18);
-  text(roleDescription(), width / 2, height * 0.27);
+  text(roleDescription(greaterThanMe), width / 2, height * 0.27);
 
   // update your time in sketch value
   me.timeInSketch = millis();
@@ -473,11 +473,11 @@ function inputStatus() {
   return 'Set the bottom of your phone on a surface in portrait mode,\nthen push or pull it from the top as though it were a lever.';
 }
 
-function roleDescription() 
+function roleDescription(greaterThanMe) 
 {
   if (me.role == "listener")
   {
-    return "You are a listener.\nEnjoy the show, or wait for your turn as conductor!";
+    return "You are a listener. " + greaterThanMe + " people are ahead of you.\nEnjoy the show, or wait for your turn as conductor!";
   }
   if (me.role == "conductor")
   {
