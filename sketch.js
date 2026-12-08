@@ -66,6 +66,8 @@ let ambienceInstrument;
 let instrumentReady = false;  // true once its recordings have arrived
 let loadProblem = '';
 let position = 0.5;           // from 0 to 1, current scale of bpm
+let angleMin = 20;
+let angleMax = 125 - angleMin;
 let ambiencePosition = 0.5;   // from 0 to 1, current scale of ambience volume
 let soundPlayed = false;      // has any sound played yet?
 
@@ -159,8 +161,6 @@ function draw() {
       greaterThanMe++;
     }
   }
-
-  // text(greaterThanMe, width / 2, height / 2);
   
   // role assignment based on queue
   if (greaterThanMe == 0)
@@ -228,6 +228,17 @@ function draw() {
   strokeWeight(4);
   rect(2, 2, width - 4, height - 4);
 
+  // bars that move along the side with tilt
+  // empty black bars
+  fill(0);
+  rect(0, 0, width * 0.05, height);
+  rect(width * 0.95, 0, width * 0.05, height);
+
+  // variable bars
+  fill(titleColor);
+  rect(0, height - (height * position), width * 0.05, height);
+  rect(width * 0.95, height - (height * position), width * 0.05, height);
+
   // title
   strokeWeight(height * 0.01);
   textSize(height * 0.08);
@@ -235,7 +246,7 @@ function draw() {
   fill(titleColor);
   text('↨ PHLEVER ↨', width / 2, height * 0.1);
 
-  showDesktopQr();
+  // showDesktopQr();
 
   // text for instructions
   fill(255);
@@ -443,7 +454,7 @@ function readPosition() {
   if (!window.sensorsEnabled || !motionArrived) return -1;
 
   // convert the phone's rotation into a value usable by the program
-  return constrain((180 - rotationX) / 180, -1, 1);
+  return constrain((angleMax - rotationX + angleMin) / angleMax, 0, 1);
 }
 
 function inputReading() {
