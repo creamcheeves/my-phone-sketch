@@ -210,7 +210,7 @@ function draw() {
     ambiencePosition = 0.5;
   }
 
-  // map rotation to values
+  // map tempo to values
   // 0 = 80 BPM
   // 1 = 180 BPM
   tempo = map(position, 0, 1, tempoMin, tempoMax);
@@ -236,8 +236,8 @@ function draw() {
 
   // variable bars
   fill(titleColor);
-  rect(0, height - (height * position), width * 0.05, height);
-  rect(width * 0.95, height - (height * position), width * 0.05, height);
+  rect(0, height - (height * me.value), width * 0.05, height);
+  rect(width * 0.95, height - (height * me.value), width * 0.05, height);
 
   // title
   strokeWeight(height * 0.01);
