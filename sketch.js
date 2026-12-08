@@ -1,3 +1,12 @@
+/*
+The Phlever, by Colin Barber
+No AI was directly used in the development of this project (save for Google search AI being shoved in my face always)
+A different way to hold and use your phone!
+Or hold it normally, too. It still works.
+*/
+
+// thank you, atelier 1 and professor nick!
+
 // H7: ask the phone to treat this page like a music player, so silent mode may not mute it.
 // Not tested on a phone yet. If it changes nothing, delete this line.
 if ('audioSession' in navigator) navigator.audioSession.type = 'playback';
